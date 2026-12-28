@@ -1,13 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock, Calendar, ArrowRight } from 'lucide-react';
+import { Clock, ArrowRight } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import Button from '../components/Button';
 import { timingData } from '../data/data';
 
 export default function OpeningHours({ onOpenBooking }) {
   return (
-    <section id="timing" className="py-20 md:py-32 bg-zinc-50 border-t border-zinc-100 relative overflow-hidden">
+    <section id="timing" className="py-20 md:py-32 bg-zinc-50 dark:bg-zinc-900/50 border-t border-zinc-100 dark:border-zinc-800 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading
@@ -36,15 +36,15 @@ export default function OpeningHours({ onOpenBooking }) {
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/50"
+            className="relative z-10 w-full max-w-md bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/50 dark:border-zinc-700/60"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF6B00] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/60 text-[#FF6B00] flex items-center justify-center shrink-0">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xl font-extrabold text-zinc-950">Operating Hours</h4>
-                <p className="text-xs text-zinc-500 font-medium">Bistro Royale, New York</p>
+                <h4 className="text-xl font-extrabold text-zinc-950 dark:text-zinc-100">Operating Hours</h4>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Bistro Royale, New York</p>
               </div>
             </div>
 
@@ -57,12 +57,12 @@ export default function OpeningHours({ onOpenBooking }) {
                     key={item.day}
                     className={`flex items-center justify-between py-2 px-3 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
                       isClosed
-                        ? 'bg-red-50/80 text-red-600 font-semibold'
-                        : 'hover:bg-zinc-50 text-zinc-800'
+                        ? 'bg-red-50/80 dark:bg-red-950/40 text-red-600 dark:text-red-400 font-semibold'
+                        : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200'
                     }`}
                   >
-                    <span className="font-semibold text-zinc-900">{item.day}</span>
-                    <span className={isClosed ? 'text-red-500 font-bold' : 'text-zinc-600'}>
+                    <span className="font-semibold text-zinc-900 dark:text-zinc-100">{item.day}</span>
+                    <span className={isClosed ? 'text-red-500 dark:text-red-400 font-bold' : 'text-zinc-600 dark:text-zinc-300'}>
                       {item.hours}
                     </span>
                   </div>

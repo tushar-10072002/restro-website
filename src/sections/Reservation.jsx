@@ -1,15 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, UserCheck, Star, Quote, ArrowRight } from 'lucide-react';
+import { Star, Quote, ArrowRight } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import Button from '../components/Button';
 import { bookingSteps, bookingTestimonial } from '../data/data';
 
-const stepIcons = [Calendar, Clock, UserCheck];
-
 export default function Reservation({ onOpenBooking }) {
   return (
-    <section id="reservation" className="py-20 md:py-32 bg-white relative overflow-hidden">
+    <section id="reservation" className="py-20 md:py-32 bg-white dark:bg-zinc-950 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
@@ -25,7 +23,6 @@ export default function Reservation({ onOpenBooking }) {
           {/* Left: 3 Numbered Steps */}
           <div className="lg:col-span-7 space-y-6">
             {bookingSteps.map((step, idx) => {
-              const StepIcon = stepIcons[idx] || Calendar;
               return (
                 <motion.div
                   key={step.number}
@@ -33,17 +30,17 @@ export default function Reservation({ onOpenBooking }) {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: idx * 0.12 }}
-                  className="p-6 sm:p-7 rounded-3xl bg-zinc-50 border border-zinc-100 hover:border-orange-200 transition-all flex items-start gap-5 group"
+                  className="p-6 sm:p-7 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-orange-200 dark:hover:border-orange-800/70 transition-all flex items-start gap-5 group"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-[#FF6B00] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-md shadow-[#FF6B00]/20">
                     {step.number}
                   </div>
 
                   <div className="flex-1">
-                    <h4 className="text-lg font-bold text-zinc-950 mb-1 group-hover:text-[#FF6B00] transition-colors">
+                    <h4 className="text-lg font-bold text-zinc-950 dark:text-zinc-100 mb-1 group-hover:text-[#FF6B00] transition-colors">
                       {step.title}
                     </h4>
-                    <p className="text-zinc-600 text-sm leading-relaxed">
+                    <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -92,6 +89,7 @@ export default function Reservation({ onOpenBooking }) {
                   <img
                     src={bookingTestimonial.authorImg}
                     alt={bookingTestimonial.authorName}
+                    loading="lazy"
                     className="w-13 h-13 rounded-full object-cover ring-2 ring-white/50 shadow-md"
                   />
                   <div>

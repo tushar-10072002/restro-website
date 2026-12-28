@@ -11,7 +11,7 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="py-20 md:py-32 bg-zinc-50 border-t border-zinc-100 relative">
+    <section id="faq" className="py-20 md:py-32 bg-zinc-50 dark:bg-zinc-900/50 border-t border-zinc-100 dark:border-zinc-800 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}

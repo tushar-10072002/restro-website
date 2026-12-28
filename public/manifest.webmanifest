@@ -1,0 +1,23 @@
+{
+  "name": "Restro — Crafted for Unforgettable Dining Moments",
+  "short_name": "Restro",
+  "description": "Modern fine dining restaurant in Bistro Royale, NY. Explore seasonal signature dishes, reserve tables instantly, and consult our AI culinary concierge.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF6B00",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

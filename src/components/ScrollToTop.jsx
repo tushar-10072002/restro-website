@@ -33,7 +33,7 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.6 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#FF6B00] text-white shadow-xl shadow-orange-500/30 hover:bg-[#E05E00] hover:scale-110 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+          className="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full bg-zinc-900 dark:bg-zinc-800 text-white shadow-xl hover:bg-[#FF6B00] hover:scale-110 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
           aria-label="Scroll to top"
         >
           <ArrowUp className="w-5 h-5" />

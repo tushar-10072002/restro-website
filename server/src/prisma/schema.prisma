@@ -1,0 +1,84 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  password  String
+  phone     String?
+  role      Role      @default(USER)
+  bookings  Booking[]
+  reviews   Review[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  bookingCode     String        @unique
+  name            String
+  phone           String
+  email           String
+  date            String        // Format: YYYY-MM-DD
+  time            String        // Format: HH:MM, e.g. "19:00"
+  guests          Int
+  specialRequests String?
+  status          BookingStatus @default(CONFIRMED)
+  userId          String?
+  user            User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([date, time])
+  @@index([userId])
+}
+
+model MenuItem {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  price        Float
+  img          String
+  category     String   // e.g. "Starters", "Mains", "Desserts", "Drinks"
+  isVeg        Boolean  @default(false)
+  isSpicy      Boolean  @default(false)
+  isGlutenFree Boolean  @default(false)
+  isSignature  Boolean  @default(false)
+  available    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  rating     Int      @default(5)
+  review     String
+  name       String
+  location   String?
+  avatar     String?
+  isApproved Boolean  @default(false)
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isApproved])
+}

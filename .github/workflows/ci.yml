@@ -1,0 +1,48 @@
+name: Restro CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-test-build:
+    name: Lint, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install backend dependencies
+        run: npm --prefix server ci
+
+      - name: Generate Prisma Client
+        run: npm --prefix server run prisma:generate
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run frontend unit & component tests (Vitest)
+        run: npm test
+
+      - name: Run backend API integration tests (Supertest)
+        env:
+          NODE_ENV: test
+          JWT_SECRET: ci_test_jwt_secret_key_for_github_actions
+        run: npm --prefix server test
+
+      - name: Build production frontend bundle
+        env:
+          VITE_API_URL: https://api.example.com/api
+        run: npm run build

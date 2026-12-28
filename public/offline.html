@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FF6B00" />
+    <title>Offline — Restro Dining</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #fafafa;
+        color: #18181b;
+        padding: 24px;
+      }
+      .card {
+        max-width: 420px;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 36px 28px;
+        text-align: center;
+        border: 1px solid #f4f4f5;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      }
+      .badge {
+        display: inline-block;
+        background: #fff5ee;
+        color: #ff6b00;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 10px 0;
+        font-size: 24px;
+        font-weight: 800;
+      }
+      p {
+        margin: 0 0 24px 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #52525b;
+      }
+      button {
+        background: #ff6b00;
+        color: #ffffff;
+        border: none;
+        border-radius: 9999px;
+        padding: 12px 28px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #e05e00;
+      }
+      .contact {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid #f4f4f5;
+        font-size: 12px;
+        color: #71717a;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="badge">Restro &bull; Offline Mode</div>
+      <h1>You're Currently Offline</h1>
+      <p>
+        It looks like your internet connection dropped. Reconnect to browse our live seasonal menu or confirm table reservations.
+      </p>
+      <button onclick="window.location.reload()">Try Reconnecting</button>
+      <div class="contact">
+        Need immediate assistance? Call us at <strong>+1 (212) 555-8492</strong><br />
+        452 Bistro Royale Blvd, New York, NY 10012
+      </div>
+    </main>
+  </body>
+</html>
